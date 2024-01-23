@@ -1,0 +1,22 @@
+- Game of Life -
+
+Needs
+    - Landscape Array
+        -? Size by getmaxyx() or set size
+        -? Use bools (defined in ncurses.h)
+    - check each cell according to rules
+        - and add corresponding char to stdscreen
+    - refresh
+    - wait()
+    - redo
+
+Qs:
+    - How to make it squarish? Prefreably to resize window
+    -! Just placed in middle now
+    
+
+GOL Rules:
+    - Any live cell with fewer than 2 live neighbours die
+    - Any live cell with 2 or 3 live neighbors live on
+    - Any live cell with more than 3 neighbours die
+    - Any dead cell with exactly three live neighbours begins to live 
