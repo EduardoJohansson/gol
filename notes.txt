@@ -11,8 +11,10 @@ Needs
     - redo
 
 Qs:
-    - How to make it squarish? Prefreably to resize window
-    -! Just placed in middle now
+    - Resize window?
+       - ncurses way?
+    fill window maybe better 
+    
     
 
 GOL Rules:
