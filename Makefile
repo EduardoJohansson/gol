@@ -1,4 +1,5 @@
 FLAGS = -lncurses -Wall
-
-build: gol.c
-	gcc -o gol gol.c $(FLAGS) 
+FILES = gol.c landscape.c help_win.c
+# Yeah, you did the target confusion again
+build: gol.c landscape.c
+	gcc -o gol $(FILES) $(FLAGS) 
