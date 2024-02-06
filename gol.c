@@ -4,7 +4,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-int CENTERING = 20;
 
 char check_square(int y, int x, char* landscape, int maxrow, int maxcol) 
 {
@@ -74,11 +73,20 @@ void print_landscape(int maxrow, int maxcol, char* landscape)
         } else {
             mvaddch(i, j, 126 | A_DIM);
         }
-        
-        
     }
     refresh();
     return;
+}
+
+WINDOW* help_menu(int height, int width, int starty, int startx) {
+    WINDOW* help_win;
+    int maxcol, maxrow;
+
+    help_win = newwin(height, width, starty, startx);
+    box(help_win, 0, 0);
+    wprintw(help_win, "Here it is");
+    wrefresh(help_win);
+    return help_win;
 }
 
 int main(int argc, char const *argv[])
@@ -110,8 +118,14 @@ int main(int argc, char const *argv[])
             print_landscape(maxrow,  maxcol, landscape);
             
         }
-        if (command == KEY_UP) centering++;
-        if (command == KEY_DOWN) centering--;
+        // Should set bounds on these TODO
+        if (command == KEY_UP) centering--;
+        if (command == KEY_DOWN) centering++;
+        if (command == 'h') 
+        {
+            run = 0;
+            help_menu(20,20, LINES/2-20, COLS/2-20);
+        }
         
         if (run)
         {
@@ -128,7 +142,5 @@ int main(int argc, char const *argv[])
     }
     
     endwin();
-        
-    
     return 0;
 }
