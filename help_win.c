@@ -2,11 +2,11 @@
 #include <string.h>
 
 char* topics[] = {
-    "[Q]uit",
     "[P]ause",
     "[R]andomize",
     "Arrow keys",
-    "[H]elp"
+    "[H]elp",
+    "[Q]uit"
 };
 int n_topics = sizeof(topics) / sizeof(char*);
 

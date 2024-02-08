@@ -2,17 +2,17 @@
 #include <stdlib.h>
 #include <time.h>
 
-void init_landscape(int maxrow, int maxcol, char* landscape, int centering)
+void init_landscape(int maxrow, int maxcol, char* landscape, int centeringy, int centeringx)
 {   
     srand(time(NULL));
     for (int i = 0; i < maxrow; i++)
     for (int j = 0; j < maxcol; j++)
     {   
         // Centralizing
-        if (i < centering || 
-            j < centering ||
-            i > maxrow-centering || 
-            j > maxcol-centering)
+        if (i < centeringy || 
+            j < centeringx ||
+            i > maxrow-centeringy || 
+            j > maxcol-centeringx)
             {
                 landscape[j+maxcol*i] = 0;    
             } 
