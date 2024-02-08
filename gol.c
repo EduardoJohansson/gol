@@ -7,7 +7,7 @@
 
 int main(int argc, char const *argv[])
 {   
-    int maxcol, maxrow, centering = 20;
+    int maxcol, maxrow, centeringy = 20, centeringx = 20;
     initscr();
     noecho();
     cbreak();
@@ -19,7 +19,7 @@ int main(int argc, char const *argv[])
     char landscape[maxrow*maxcol];
     char new_landscape[maxrow*maxcol];
 
-    init_landscape(maxrow,  maxcol, landscape, centering);
+    init_landscape(maxrow,  maxcol, landscape, centeringy, centeringx);
     
     char run = 1;
     // action loop
@@ -30,13 +30,15 @@ int main(int argc, char const *argv[])
         if (command == 'p') run = !run;
         if (command == 'r') 
         {
-            init_landscape(maxrow,  maxcol, landscape, centering);
+            init_landscape(maxrow,  maxcol, landscape, centeringy, centeringx);
             print_landscape(maxrow,  maxcol, landscape);
             
         }
         // Should set bounds on these TODO
-        if (command == KEY_UP) centering--;
-        if (command == KEY_DOWN) centering++;
+        if (command == KEY_UP) centeringy--;
+        if (command == KEY_DOWN) centeringy++;
+        if (command == KEY_LEFT) centeringx++;
+        if (command == KEY_RIGHT) centeringx--;
         if (command == 'h') 
         {
             run = 0;
