@@ -1,24 +1,31 @@
 - Game of Life -
-
-Needs
-    - Landscape Array
-        -? Size by getmaxyx() or set size
-        -? Use bools (defined in ncurses.h)
-    - check each cell according to rules
-        - and add corresponding char to stdscreen
-    - refresh
-    - wait()
-    - redo
-
-Qs:
-    - Resize window?
-       - ncurses way?
-    fill window maybe better 
-    
-    
-
-GOL Rules:
+Rules:
     - Any live cell with fewer than 2 live neighbours die
     - Any live cell with 2 or 3 live neighbors live on
     - Any live cell with more than 3 neighbours die
     - Any dead cell with exactly three live neighbours begins to live 
+
+    
+TODO:
+    Ability to set randomization
+    Colors :D
+    window resize (use Signal)
+    
+BUGS:
+    Doesnt work when terminal is not fullscreen (or atleast full vertical size, or atleast close to)
+    Fix help_menu so it doesnt leak
+
+
+Shapes to add:
+    Heart
+    ## ##
+   #  #  #
+    #   #
+     # #
+      #
+Den skapar gliders och grejjer :D Inte riktigt den men
+
+    Glider
+     #
+      #
+    ###
