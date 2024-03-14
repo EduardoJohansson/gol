@@ -12,6 +12,8 @@ char* topics[] = {
 };
 int n_topics = sizeof(topics) / sizeof(char*);
 
+// Determine window width based off size of largest topic-string
+// Offset arg determines extra space around x axle of topics
 int win_width(int offset) 
 {   
     int largest_string = 0;
@@ -23,6 +25,8 @@ int win_width(int offset)
     return largest_string + offset;
 }
 
+// Wrapper to create help window
+// Arguments determine position
 WINDOW* help_menu(int starty, int startx)
 {
     WINDOW* help_win;
@@ -43,7 +47,7 @@ WINDOW* help_menu(int starty, int startx)
     return help_win;
 }
 
-// Leaves traces, and breaks the program. Maybe try some other time
+// Leaves traces, and breaks the program. Maybe try some other time TODO
 void del_help_win(int starty, int startx, WINDOW*help_win)
 {   
     if (!help_win) return;

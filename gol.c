@@ -14,8 +14,8 @@ int main(int argc, char const *argv[])
 {   
     init_curses();
     // signal(SIGWINCH, handle_resize);
-    int centeringy = 20, centeringx = 20;
     getmaxyx(stdscr, MAXROW, MAXCOL); // You do have LINES and COLS though
+    int centeringy = MAXROW/4, centeringx = MAXCOL/4;
     char landscape[MAXROW*MAXCOL];
     char new_landscape[MAXROW*MAXCOL];
     init_landscape(MAXROW,  MAXCOL, landscape, centeringy, centeringx);

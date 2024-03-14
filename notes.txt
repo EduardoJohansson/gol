@@ -10,9 +10,10 @@ TODO:
     Ability to set randomization
     Colors :D
     window resize (use Signal)
+    make sure that the arrays are the correct sizes
+    Do some stuff to the makefile
     
 BUGS:
-    Doesnt work when terminal is not fullscreen (or atleast full vertical size, or atleast close to)
     Fix help_menu so it doesnt leak
 
 
