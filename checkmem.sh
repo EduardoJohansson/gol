@@ -1,1 +1,1 @@
-valgrind ./gol --tool=memcheck --leak-check=full
+valgrind --tool=memcheck --leak-check=full ./gol

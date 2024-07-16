@@ -1,4 +1,5 @@
 #include <ncurses.h>
+#include <panel.h>
 #include <unistd.h>
 #include <string.h>
 // #include <signal.h>
@@ -6,7 +7,7 @@
 #include "help_win.h"
 
 int MAXCOL, MAXROW;
-char handle_input(char *run, int MAXROW, int MAXCOL, int *centeringy, int *centeringx, char *landscape, WINDOW *help_win);
+char handle_input(char *run, int MAXROW, int MAXCOL, int *centeringy, int *centeringx, char *landscape, PANEL* help_win);
 void init_curses();
 // void handle_resize(int sig);
 
@@ -19,12 +20,11 @@ int main(int argc, char const *argv[])
     char landscape[MAXROW*MAXCOL];
     char new_landscape[MAXROW*MAXCOL];
     init_landscape(MAXROW,  MAXCOL, landscape, centeringy, centeringx);
-    print_landscape(MAXROW, MAXCOL, landscape);
+    // print_landscape(MAXROW, MAXCOL, landscape);
     // Start help
-    WINDOW *help_win = help_menu(5, 10); // Do positioning TODO
+    PANEL* help_win = help_menu((MAXROW-15)/2, (MAXCOL-15)/2); // Would need width/height for proper pos but not important TODO
     sleep(2);
-    // del_help_win(5, 10, help_win);
-    delwin(help_win);
+    del_help_win(help_win);
 
     char run = 1;
     // Hmm about these pointers
@@ -37,8 +37,6 @@ int main(int argc, char const *argv[])
     {
         if (run)
         {   
-            // del_help_win(5, 10, help_win); // This makes it go crazy in valgrind TODO
-            // Put this in function TODO
             for (int i = 0; i < MAXROW; i++)
             for (int j = 0; j < MAXCOL; j++)
             {   
@@ -57,12 +55,17 @@ int main(int argc, char const *argv[])
     return 0;
 }
 
-char handle_input(char *run, int MAXROW, int MAXCOL, int *centeringy, int *centeringx, char *landscape, WINDOW *help_win)
+char handle_input(char *run, int MAXROW, int MAXCOL, int *centeringy, int *centeringx, char *landscape, PANEL* help_win)
 {   
     // Keystrokes
     int command = getch();
     if (command == 'q') return 1;
-    if (command == 'p') *run = !*run;
+    if (command == 'p') 
+    {
+        *run = !*run;
+        hide_panel(help_win);
+
+    }
     if (command == 'r') 
     {
         init_landscape(MAXROW,  MAXCOL, landscape, *centeringy, *centeringx);
@@ -77,7 +80,9 @@ char handle_input(char *run, int MAXROW, int MAXCOL, int *centeringy, int *cente
     if (command == 'h') 
     {
         *run = 0;
-        help_win = help_menu(5, 10); // Do positioning TODO
+        show_panel(help_win); // Do positioning TODO
+        update_panels();
+        doupdate();
     }
 
     // Mouse

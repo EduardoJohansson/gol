@@ -1,4 +1,5 @@
 #include <ncurses.h>
+#include <panel.h>
 
-WINDOW* help_menu(int starty, int startx);
-void del_help_win(int starty, int startx, WINDOW*help_win);
+PANEL* help_menu(int starty, int startx);
+void del_help_win(PANEL* help_win);
