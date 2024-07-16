@@ -89,11 +89,23 @@ char handle_input(char *run, int MAXROW, int MAXCOL, int *centeringy, int *cente
     MEVENT event;
     if (command == KEY_MOUSE) 
     {
-        if (getmouse(&event) == OK) {
-            *run = 0;
+        // if (getmouse(&event) == OK) { The usual thing
+        //     *run = 0;
+        //     int mouse_y = event.y;
+        //     int mouse_x = event.x;
+        //     landscape[mouse_x + mouse_y*MAXCOL] = !landscape[mouse_x + mouse_y*MAXCOL];
+        //     print_landscape(MAXROW,  MAXCOL, landscape);
+        // }
+        if (getmouse(&event) == OK) // Glider
+        {
+            // *run = 0;
             int mouse_y = event.y;
             int mouse_x = event.x;
-            landscape[mouse_x + mouse_y*MAXCOL] = !landscape[mouse_x + mouse_y*MAXCOL];
+            landscape[(mouse_x+1) + mouse_y*MAXCOL] = 1;
+            landscape[(mouse_x+2) + (mouse_y+1)*MAXCOL] = 1;
+            landscape[(mouse_x) + (mouse_y+2)*MAXCOL] = 1;
+            landscape[(mouse_x+1) + (mouse_y+2)*MAXCOL] = 1;
+            landscape[(mouse_x+2) + (mouse_y+2)*MAXCOL] = 1;
             print_landscape(MAXROW,  MAXCOL, landscape);
         }
     }
