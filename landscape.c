@@ -29,6 +29,11 @@ void init_landscape(int maxrow, int maxcol, char* landscape, int centeringy, int
     return;
 }
 
+// void randomize_landscape(int maxrow, int maxcol, char* landscape, int centeringy, int centeringx)
+// {
+
+// }
+
 // Prints landscape to stscr and refreshes
 void print_landscape(int maxrow, int maxcol, char* landscape)
 {

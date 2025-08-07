@@ -12,8 +12,11 @@ TODO:
     window resize (use Signal)
     make sure that the arrays are the correct sizes
     Do some stuff to the makefile
-    Controls for choosing mouse event (Spawns glider now)
-    
+    Controls for choosing mouse event 
+        - make less hard coded
+    initialize the array to 0s
+        - refactor into init_landscape() and rand_landscape
+
 BUGS:
     Fix help_menu so it doesnt leak
 
